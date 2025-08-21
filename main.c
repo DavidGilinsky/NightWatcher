@@ -50,14 +50,14 @@ void handle_sigint(int signum) {
     exit(0);
 }
 
-// Struct to pass to thread
+// Struct to pass general structures to threads
 typedef struct {
     SQM_LE_Device *dev;
     GlobalConfig *site;
     AW_WeatherData *weatherData;
 } ThreadArgs;
 
-// Struct to pass to thread
+// Struct to pass to client handler thread
 typedef struct {
     int client_fd;
     GlobalConfig *site;
