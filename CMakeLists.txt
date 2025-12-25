@@ -1,6 +1,14 @@
 cmake_minimum_required(VERSION 3.10)
 project(NightWatcher VERSION 1.0 LANGUAGES C)
 
+# Install helper script (copied into the build directory for convenience)
+# Usage after configure: ./install_dependencies.sh (run with sudo)
+configure_file(
+    ${PROJECT_SOURCE_DIR}/scripts/install_dependencies.sh
+    ${PROJECT_BINARY_DIR}/install_dependencies.sh
+    COPYONLY
+)
+
 # Set default build type to Debug if not specified
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
@@ -40,4 +48,12 @@ file(GLOB NIGHTWATCHER_SOURCES
 add_executable(nightwatcher ${NIGHTWATCHER_SOURCES})
 
 target_link_libraries(nightwatcher rrd pthread cjson curl)
+
+# Convenience target to install system dependencies (Ubuntu/Debian).
+# Example: cmake --build . --target install_deps
+add_custom_target(install_deps
+    COMMAND sudo bash ${PROJECT_BINARY_DIR}/install_dependencies.sh
+    COMMENT "Installing NightWatcher system dependencies"
+    VERBATIM
+)
 

@@ -16,3 +16,11 @@ add_executable(nwconsole
 )
 
 target_link_libraries(nwconsole ncurses)
+
+# Convenience target to install system dependencies (Ubuntu/Debian).
+# Example: cmake --build . --target install_deps
+add_custom_target(install_deps
+    COMMAND sudo bash ${CMAKE_SOURCE_DIR}/scripts/install_dependencies.sh
+    COMMENT "Installing NightWatcher system dependencies"
+    VERBATIM
+)
